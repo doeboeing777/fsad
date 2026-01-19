@@ -1,0 +1,127 @@
+mkdir program9
+cd program9
+
+touch db.json
+
+db.json
+{
+  "employees": [
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com"
+    },
+    {
+      "id": 2,
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "email": "jane.smith@example.com"
+    }
+  ]
+}
+
+npx json-server --watch db.json --port 4000
+
+NEW TERMINAL
+
+npx create-react-app program9-frontend
+
+cd program9-frontend
+
+npm install axios
+
+Modify src/App.js
+
+import { useState, useEffect } from "react";
+import axios from "axios";
+
+const API = "http://localhost:4000/employees";
+
+export default function App() {
+
+  const [list, setList] = useState([]);
+  const [emp, setEmp] = useState({
+    id: null,
+    firstName: "",
+    lastName: "",
+    email: ""
+  });
+
+  // Load employees
+  useEffect(() => {
+    loadEmployees();
+  }, []);
+
+  const loadEmployees = async () => {
+    const res = await axios.get(API);
+    setList(res.data);
+  };
+
+  // Save or Update employee
+  const saveEmployee = async () => {
+    if (emp.id) {
+      await axios.put(`${API}/${emp.id}`, emp);
+    } else {
+      await axios.post(API, emp);
+    }
+    setEmp({ id: null, firstName: "", lastName: "", email: "" });
+    loadEmployees();
+  };
+
+  // Delete employee
+  const deleteEmployee = async (id) => {
+    await axios.delete(`${API}/${id}`);
+    loadEmployees();
+  };
+
+  return (
+    <div>
+      <h2>Employee Management System</h2>
+
+      <input
+        placeholder="First Name"
+        value={emp.firstName}
+        onChange={e => setEmp({ ...emp, firstName: e.target.value })}
+      />
+
+      <input
+        placeholder="Last Name"
+        value={emp.lastName}
+        onChange={e => setEmp({ ...emp, lastName: e.target.value })}
+      />
+
+      <input
+        placeholder="Email"
+        value={emp.email}
+        onChange={e => setEmp({ ...emp, email: e.target.value })}
+      />
+
+      <button onClick={saveEmployee}>Save</button>
+
+      <table border="1">
+        <tbody>
+          {list.map(e => (
+            <tr key={e.id}>
+              <td>{e.firstName}</td>
+              <td>{e.lastName}</td>
+              <td>{e.email}</td>
+              <td>
+                <button onClick={() => setEmp(e)}>Edit</button>
+                <button onClick={() => deleteEmployee(e.id)}>Delete</button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+RUN:
+npm start
+
+
+
+
+

@@ -1,0 +1,90 @@
+npx create-react-app program4
+cd program4
+
+src/student.js
+import React, { useState, useEffect } from "react";
+
+// Initial student data
+const initialStudents = [
+  { slno: 1, name: "stud1", usn: "rvce1", tmarks: 150 },
+  { slno: 2, name: "stud2", usn: "rvce2", tmarks: 145 }
+];
+
+function StudentListTable() {
+
+  // State to store students
+  const [students, setStudents] = useState([]);
+
+  // Load initial data using useEffect
+  useEffect(() => {
+    setStudents(initialStudents);
+  }, []);
+
+  // Function to add student
+  const addStudent = (e) => {
+    e.preventDefault();
+
+    const form = e.target;
+
+    const newStudent = {
+      slno: students.length + 1,
+      name: form.name.value,
+      usn: form.usn.value,
+      tmarks: form.tmarks.value
+    };
+
+    setStudents([...students, newStudent]);
+    form.reset();
+  };
+
+  return (
+    <>
+      <h2>Student Registration Portal</h2>
+
+      <table border="1">
+        <tr>
+          <th>Sl No</th>
+          <th>Name</th>
+          <th>USN</th>
+          <th>Total Marks</th>
+        </tr>
+
+        {students.map((s) => (
+          <tr key={s.slno}>
+            <td>{s.slno}</td>
+            <td>{s.name}</td>
+            <td>{s.usn}</td>
+            <td>{s.tmarks}</td>
+          </tr>
+        ))}
+      </table>
+
+      <br />
+
+      <form onSubmit={addStudent}>
+        <input name="name" placeholder="Name" required />
+        <input name="usn" placeholder="USN" required />
+        <input name="tmarks" placeholder="Marks" required />
+        <button>Add Student</button>
+      </form>
+    </>
+  );
+}
+
+export default StudentListTable;
+
+Modify App.js
+import StudentListTable from "./student";
+
+function App() {
+  return (
+    <div>
+      <StudentListTable />
+    </div>
+  );
+}
+
+export default App;
+
+Run:
+npm start

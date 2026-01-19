@@ -1,0 +1,102 @@
+npx create-react-app program5
+cd program5
+
+src/RegistrationForm.js
+import React, { useState } from "react";
+
+function RegistrationForm() {
+
+  // State to store form data
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: ""
+  });
+
+  // State to store error message
+  const [error, setError] = useState("");
+
+  // Handle form submission
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // Name validation
+    if (form.name.length < 3) {
+      setError("Name must be at least 3 characters");
+      return;
+    }
+
+    // Email validation using RegEx
+    const emailRegex = /\S+@\S+\.\S+/;
+    if (!emailRegex.test(form.email)) {
+      setError("Invalid email format");
+      return;
+    }
+
+    // Password validation
+    if (form.password.length < 8) {
+      setError("Password must be at least 8 characters");
+      return;
+    }
+
+    // If all validations pass
+    alert("Form Submitted Successfully");
+    setError("");
+    setForm({ name: "", email: "", password: "" });
+  };
+
+  return (
+    <>
+      <h2>Registration Form</h2>
+
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          placeholder="Name"
+          value={form.name}
+          onChange={(e) => setForm({ ...form, name: e.target.value })}
+        />
+        <br /><br />
+
+        <input
+          type="text"
+          placeholder="Email"
+          value={form.email}
+          onChange={(e) => setForm({ ...form, email: e.target.value })}
+        />
+        <br /><br />
+
+        <input
+          type="password"
+          placeholder="Password"
+          value={form.password}
+          onChange={(e) => setForm({ ...form, password: e.target.value })}
+        />
+        <br /><br />
+
+        <p style={{ color: "red" }}>{error}</p>
+
+        <button>Register</button>
+      </form>
+    </>
+  );
+}
+
+export default RegistrationForm;
+
+ Modify App.js
+
+import RegistrationForm from "./RegistrationForm";
+
+function App() {
+  return (
+    <div>
+      <RegistrationForm />
+    </div>
+  );
+}
+
+export default App;
+
+Run:
+npm start

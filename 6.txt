@@ -1,0 +1,148 @@
+PART A
+
+mkdir program6-backend
+cd program6-backend
+
+npm init -y
+npm install express cors
+
+
+touch myinventory.js
+
+myinventory.js
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+const PORT = 8000;
+
+app.use(cors());
+app.use(express.json());
+
+// Inventory data
+let inventory = [
+  { id: 1, prodname: "prod1", qty: 12, price: 12 },
+  { id: 2, prodname: "prod2", qty: 5, price: 20 }
+];
+
+// GET inventory
+app.get("/", (req, res) => {
+  res.json(inventory);
+});
+
+// ADD inventory
+app.post("/add", (req, res) => {
+  inventory.push(req.body);
+  res.json(inventory);
+});
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});
+
+node myinventory.js
+
+PART B
+
+NEW TERMINAL
+
+npx create-react-app program6-frontend
+cd program6-frontend
+npm install axios
+
+touch src/to_inventory.js
+
+to_inventory.js
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+
+// DISPLAY INVENTORY
+function Display_Inventory() {
+  const [items, setItems] = useState([]);
+
+  useEffect(() => {
+    axios.get("http://localhost:8000")
+      .then(res => setItems(res.data));
+  }, []);
+
+  return (
+    <>
+      <h2>Inventory List</h2>
+      <table border="1">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Quantity</th>
+          <th>Price</th>
+        </tr>
+        {items.map(item => (
+          <tr key={item.id}>
+            <td>{item.id}</td>
+            <td>{item.prodname}</td>
+            <td>{item.qty}</td>
+            <td>{item.price}</td>
+          </tr>
+        ))}
+      </table>
+    </>
+  );
+}
+
+// ADD INVENTORY
+function AddInventory() {
+  const [item, setItem] = useState({
+    id: "",
+    prodname: "",
+    qty: "",
+    price: ""
+  });
+
+  const submit = () => {
+    axios.post("http://localhost:8000/add", item)
+      .then(() => alert("Item Added Successfully"));
+  };
+
+  return (
+    <>
+      <h2>Add Inventory</h2>
+
+      <input placeholder="ID"
+        onChange={e => setItem({ ...item, id: e.target.value })} /><br /><br />
+
+      <input placeholder="Product Name"
+        onChange={e => setItem({ ...item, prodname: e.target.value })} /><br /><br />
+
+      <input placeholder="Quantity"
+        onChange={e => setItem({ ...item, qty: e.target.value })} /><br /><br />
+
+      <input placeholder="Price"
+        onChange={e => setItem({ ...item, price: e.target.value })} /><br /><br />
+
+      <button onClick={submit}>Add</button>
+    </>
+  );
+}
+
+export { Display_Inventory, AddInventory };
+
+
+Modify src/App.js
+
+import { Display_Inventory, AddInventory } from "./to_inventory";
+
+function App() {
+  return (
+    <div>
+      <Display_Inventory />
+      <AddInventory />
+    </div>
+  );
+}
+
+export default App;
+
+
+RUN:
+npm install axios
+npm start

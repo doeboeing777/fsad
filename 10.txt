@@ -1,0 +1,58 @@
+npx create-react-app program10
+cd program10
+
+npm install react-router-dom
+
+
+mkdir src/pages
+
+touch src/pages/Home.js
+touch src/pages/About.js
+touch src/pages/Contact.js
+
+
+src/pages/Home.js
+
+export default function Home() {
+  return <h1>Home Page</h1>;
+}
+
+export default function About() {
+  return <h1>About Page</h1>;
+}
+
+export default function Contact() {
+  return <h1>Contact Page</h1>;
+}
+
+
+Modify src/App.js
+
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <nav>
+        <Link to="/">Home</Link> |{" "}
+        <Link to="/about">About</Link> |{" "}
+        <Link to="/contact">Contact</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
+
+
+RUN:
+npm start

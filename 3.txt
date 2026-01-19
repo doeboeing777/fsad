@@ -1,0 +1,83 @@
+npx create-react-app program3
+cd program3
+
+src/Resume_Header.js
+function Resume_Header() {
+  return <h1>Resume Details</h1>;
+}
+export default Resume_Header;
+src/Resume_Person_Info.js
+function Resume_Person_Info() {
+  return (
+    <div>
+      <p>Name: Kunal</p>
+      <p>Address: Bengaluru</p>
+      <p>Email: kunal@rvce.edu.in</p>
+    </div>
+  );
+}
+export default Resume_Person_Info;
+src/Education.js
+function Education() {
+  const education = [
+    { id: 1, name: "NPS", place: "Bangalore", level: "10th", grade: "A+" },
+    { id: 2, name: "IISc", place: "Bangalore", level: "UG", grade: "9.8" }
+  ];
+
+  return (
+    <table border="1">
+      <tr>
+        <th>ID</th><th>Name</th><th>Place</th><th>Level</th><th>Grade</th>
+      </tr>
+      {education.map(e => (
+        <tr key={e.id}>
+          <td>{e.id}</td>
+          <td>{e.name}</td>
+          <td>{e.place}</td>
+          <td>{e.level}</td>
+          <td>{e.grade}</td>
+        </tr>
+      ))}
+    </table>
+  );
+}
+export default Education;
+src/index.js
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import Resume_Header from './Resume_Header';
+import Resume_Person_Info from './Resume_Person_Info';
+import Education from './Education';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <>
+    <Resume_Header />
+    <Resume_Person_Info />
+    <Education />
+  </>
+);
+
+Open src/App.js
+
+Replace entire content with this 👇
+
+import Resume_Header from "./Resume_Header";
+import Resume_Person_Info from "./Resume_Person_Info";
+import Education from "./Education";
+
+function App() {
+  return (
+    <div>
+      <Resume_Header />
+      <Resume_Person_Info />
+      <Education />
+    </div>
+  );
+}
+
+export default App;
+
+Run:
+
+npm start

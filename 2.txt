@@ -1,0 +1,69 @@
+Steps
+mkdir program2
+cd program2
+npm init -y
+npm install express
+
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Info</title>
+</head>
+<body>
+<h2>Student Form</h2>
+
+<form action="/submit-get" method="get">
+  <h3>GET Method</h3>
+  Name: <input name="name"><br><br>
+  Branch: <input name="branch"><br><br>
+  Semester: <input name="semester"><br><br>
+  <button>Submit GET</button>
+</form>
+
+<br>
+
+<form action="/submit-post" method="post">
+  <h3>POST Method</h3>
+  Name: <input name="name"><br><br>
+  Branch: <input name="branch"><br><br>
+  Semester: <input name="semester"><br><br>
+  <button>Submit POST</button>
+</form>
+</body>
+</html>
+
+server.js
+const express = require('express');
+const app = express();
+const port = 3000;
+
+app.use(express.static(__dirname));
+app.use(express.urlencoded({ extended: true }));
+
+app.get('/submit-get', (req, res) => {
+  const { name, branch, semester } = req.query;
+  res.send(`
+    Name: <b>${name}</b><br>
+    Branch: <u>${branch}</u><br>
+    Semester: ${semester}
+  `);
+});
+
+app.post('/submit-post', (req, res) => {
+  const { name, branch, semester } = req.body;
+  res.send(`
+    Name: <b>${name}</b><br>
+    Branch: <u>${branch}</u><br>
+    Semester: ${semester}
+  `);
+});
+
+app.listen(port, () => {
+  console.log("Server started");
+});
+
+
+Run:
+
+node server.js
